@@ -1,22 +1,23 @@
 services:
+
   # Shakti / Tantra Production Suite
   core-integrator-suite:
     image: bhiv/core-integrator:${IMAGE_TAG}
-      
-
     container_name: core-integrator-suite
 
+    restart: unless-stopped
+
     ports:
-      - "8104:8000"  # VM 8104 → Creator Core 8000
-      - "8105:8001"  # VM 8105 → BHIV Core 8001
-      - "8114:8003"  # VM 8114 → Prompt Runner 8003
-      - "8115:8004"  # VM 8115 → Integration Bridge 8004
-      - "8116:8005"  # VM 8116 → BHIV Bucket 8005
-      - "8117:8006"  # VM 8117 → CET Service 8006
-      - "8118:8007"  # VM 8118 → Sarathi Service 8007
-      - "8119:8008"  # VM 8119 → Gate Service 8008
-      - "8120:8009"  # VM 8120 → Control Plane 8009
-      - "8121:8010"  # VM 8121 → Telemetry 8010
+      - "8104:8000"  # Creator Core
+      - "8105:8001"  # BHIV Core
+      - "8114:8003"  # Prompt Runner
+      - "8115:8004"  # Integration Bridge
+      - "8116:8005"  # BHIV Bucket
+      - "8117:8006"  # CET Service
+      - "8118:8007"  # Sarathi Service
+      - "8119:8008"  # Gate Service
+      - "8120:8009"  # Control Plane
+      - "8121:8010"  # Telemetry
 
     env_file:
       - path: ./environments/.env
